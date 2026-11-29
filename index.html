@@ -1037,7 +1037,7 @@ var CONFIG = {
   var navb = '<div class="nv">' + btn("back", "Retour", "b") + btn("reload", "Actualiser", "r") + "</div>";
   var adr = '<div class="adr">' + sv(P.s) + '<input type="text" placeholder="Recherche ou adresse" aria-label="Barre d’adresse">' + btn("star", "Ajouter aux favoris", "st", "ib star") + "</div>";
   $("#sb").innerHTML = '<div class="sbh"><div class="bl">' + logo + "Arctic</div>" + navb + "</div>" + adr +
-    '<div class="lab">Favoris</div><div class="favs" id="favs"></div><div class="lab">Onglets</div><div class="tabs" data-tabs></div>' +
+    '<div class="lab">Onglets</div><div class="tabs" data-tabs></div>' +
     '<button type="button" class="newtab" data-a="new"><span class="pl">' + sv(P.pl) + '</span>Nouvel onglet<kbd>Ctrl T</kbd></button>' +
     '<div class="sbb"><button type="button" class="prot" data-a="prot">' + sv(P.sh) + '<span class="pt">Protection active</span></button>' + btn("dl", "Téléchargements", "dl") + btn("set", "Paramètres", "se") + "</div>";
   $("#tp").innerHTML = '<div class="bl">' + logo + "Arctic</div>" + navb + adr + '<div class="tabs" data-tabs></div>' +
@@ -1060,7 +1060,6 @@ var CONFIG = {
     tabs.forEach(function (t) { t.nw = 0; });
   }
   function favsR() {
-    $("#favs").innerHTML = favs.length ? favs.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") : "Aucun favori";
     var on = favs.indexOf(tab().name) > -1;
     $$(".star").forEach(function (b) { b.classList.toggle("on", on); });
   }
