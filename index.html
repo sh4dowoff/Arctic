@@ -627,7 +627,6 @@ var CONFIG = {
   windowsUrl: "https://github.com/sh4dowoff/Arctic/releases/download/v1.0.0/Arctic.Setup.exe",
   linuxUrl: "https://github.com/sh4dowoff/Arctic/releases/download/v1.0.0/Arctic.deb",
   version: "1.0.0",
-  size: "Windows : 117 Mo / Linux : 97,4 Mo",
   sha256: "",
   githubUrl: "https://github.com/sh4dowoff/Arctic"
 };
@@ -648,7 +647,6 @@ var CONFIG = {
   }
   var parts = ["Windows 10 et 11"];
   if (CONFIG.version) parts.push("version " + CONFIG.version);
-  if (CONFIG.size) parts.push(CONFIG.size);
   var dm = document.getElementById("dlmeta");
   if (dm) dm.textContent = parts.join(" · ");
   var mt = document.getElementById("meta");
