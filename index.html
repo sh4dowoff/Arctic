@@ -21,7 +21,6 @@
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
 body{margin:0;background:var(--night);color:var(--snow);font:16px/1.6 var(--body);overflow-x:clip}
-
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
 h2{font-size:clamp(1.9rem,4.4vw,3.6rem);line-height:1.04;letter-spacing:-.03em;font-weight:800}
 h3{font-size:1.15rem;letter-spacing:-.01em}
@@ -46,8 +45,9 @@ header nav{margin-left:auto;display:flex;gap:1.2rem;font-size:.88rem}
 header nav a{color:var(--mist);text-decoration:none;transition:color .2s}
 header nav a:hover,header nav a.on{color:var(--snow)}
 #calm{font-size:.78rem;white-space:nowrap}
+header nav+.menu{margin-left:.4rem}
 #progress{height:2px;background:var(--ice);transform-origin:0 50%;transform:scaleX(0)}
-@media(max-width:820px){header nav{display:none}#calm{margin-left:auto}}
+@media(max-width:820px){header nav{display:none}.menu{margin-left:auto}}
 
 /* scènes épinglées */
 .scene{position:relative}
@@ -59,7 +59,7 @@ canvas.fill{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hero{height:300vh}
 #hero .stage{padding:0;display:block;background:linear-gradient(#05070c,#0b1423 55%,#142540)}
 .wave{position:absolute;left:-10%;width:120%;bottom:0;height:46%;will-change:transform}
-.hero-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.3rem;padding:0 16px 8vh;will-change:transform,opacity}
+.hero-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(.7rem,2.2vh,1.3rem);padding:56px 16px 3vh;will-change:transform,opacity}
 .lockup{display:flex;align-items:center;gap:clamp(.8rem,2.4vw,2rem)}
 .lockup svg{width:clamp(64px,11vw,140px);height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
 h1{font-size:clamp(3.6rem,15vw,11.5rem);line-height:.9;letter-spacing:-.055em;font-weight:900}
@@ -169,38 +169,120 @@ section.flat{padding-block:clamp(5rem,12vh,9rem);position:relative}
 .note{font-size:.82rem;border-top:1px solid var(--line);padding-top:.8rem;margin-top:auto}
 
 /* final */
-#end{height:240vh}
-#end .stage{align-items:center;text-align:center;background:linear-gradient(var(--night),#101d33 60%,#223e61)}
-#end svg.big{width:min(300px,52vw,36vh);height:auto;overflow:visible}
-#end h2{font-size:clamp(2.2rem,7vw,5.5rem)}
-#end .lead{margin:0 auto}
 .cta{display:inline-block;background:var(--ice);color:var(--night);border:0;border-radius:14px;padding:.85em 1.6em;font-weight:600;text-decoration:none;transition:transform .25s,box-shadow .25s}
 .cta:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(130,163,216,.35)}
-.downloads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,740px);margin:1.8rem auto 0;gap:.7rem;perspective:900px}
-.downloads .cta{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:.6rem;min-width:0;padding:.68rem .8rem;background:linear-gradient(145deg,rgba(29,46,68,.96),rgba(12,21,34,.98));color:var(--snow);border:1px solid rgba(130,163,216,.3);border-radius:15px;box-shadow:0 10px 24px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.07);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s,background .3s;animation:download-arrive .65s cubic-bezier(.2,.8,.2,1) both}
-.downloads .cta:nth-child(2){animation-delay:.1s}.downloads .cta:nth-child(3){animation-delay:.2s}
-.downloads .cta::before{content:"";position:absolute;z-index:0;inset:-1px;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.14) 48%,transparent 72%);transform:translateX(-130%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.downloads .cta::after{content:"";position:absolute;z-index:0;width:90px;height:90px;right:-35px;top:-48px;border-radius:50%;background:rgba(130,163,216,.1);filter:blur(2px);transition:transform .4s,background .4s}
-.downloads .cta:hover{transform:translateY(-6px) scale(1.025);border-color:rgba(159,190,240,.85);background:linear-gradient(145deg,#263d59,#14243a);box-shadow:0 20px 42px rgba(0,0,0,.36),0 0 28px rgba(130,163,216,.2),inset 0 1px rgba(255,255,255,.12)}
-.downloads .cta:hover::before{transform:translateX(130%)}
-.downloads .cta:hover::after{transform:scale(1.6);background:rgba(130,163,216,.18)}
-.downloads .cta:active{transform:translateY(-2px) scale(.99)}
-.download-icon,.download-label,.download-arrow{position:relative;z-index:1}
-.download-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.035));box-shadow:inset 0 1px rgba(255,255,255,.1);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.download-icon svg,.download-icon img{width:26px;height:26px;object-fit:contain;display:block}
-.download-icon img{width:27px;height:31px;filter:grayscale(1) brightness(0) invert(1)}
-.downloads .cta:hover .download-icon{transform:rotate(-5deg) scale(1.09);box-shadow:0 0 20px rgba(130,163,216,.22)}
-.download-label{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:.1rem}
-.download-label strong{font:700 .92rem var(--display);letter-spacing:.005em}
-.download-label small{font:500 .58rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
-.download-arrow{width:15px;height:15px;flex:none;color:var(--ice);opacity:.7;transform:translateX(-3px);transition:transform .3s,opacity .3s}
-.downloads .cta:hover .download-arrow{transform:translateX(2px);opacity:1}
-@keyframes download-arrive{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-body.calm .downloads .cta{animation:none;transition:none!important}
-@media(prefers-reduced-motion:reduce){.downloads .cta{animation:none;transition:none}.downloads .cta::before,.downloads .cta::after,.download-icon,.download-arrow{transition:none}}
-@media(max-width:700px){.downloads{width:min(100%,390px);gap:.45rem}.downloads .cta{flex-direction:column;justify-content:center;gap:.3rem;padding:.55rem .15rem;border-radius:13px;text-align:center}.download-icon{width:34px;height:34px;border-radius:11px}.download-icon svg,.download-icon img{width:24px;height:24px}.download-icon img{width:24px;height:28px}.download-label{align-items:center}.download-label strong{font-size:.82rem}.download-label small{font-size:.5rem;letter-spacing:.04em}.download-arrow{display:none}}
+/* téléchargements : verre givré posé sur les vagues */
+[data-os]{text-decoration:none;color:var(--snow);position:relative;overflow:hidden;isolation:isolate}
+[data-os]:not([href]){cursor:default}
+[data-os]::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(180px circle at var(--mx,50%) var(--my,120%),rgba(130,163,216,.34),transparent 70%);opacity:0;transition:opacity .35s}
+[data-os]:hover::before,[data-os]:focus-visible::before,[data-os].mine::before{opacity:1}
+[data-os] svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[data-os] strong{display:block;font:800 1.05rem/1.2 var(--display)}
+[data-os] small{display:block;font:500 .66rem/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mist)}
+[data-os].mine small{color:var(--aurora)}
+.glass{background:linear-gradient(160deg,rgba(60,88,130,.34),rgba(12,20,34,.74));border:1px solid rgba(170,200,245,.2);box-shadow:inset 0 1px 0 rgba(234,242,253,.12),0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.dockwrap{display:flex;flex-direction:column;align-items:center;gap:.65rem;width:100%;animation:dockin .9s .35s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes dockin{from{transform:translateY(40px);opacity:0}}
+body.intro .dockwrap{animation-play-state:paused}
+.dock{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;border-radius:22px;width:min(600px,100%)}
+.dock [data-os]{display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.8rem .6rem;border-radius:17px;text-align:left;transition:background .25s,transform .25s}
+.dock [data-os]+[data-os]::after{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--line)}
+.dock svg{width:28px;height:28px}
+.dock .mine{background:rgba(130,163,216,.18)}
+.dock a[href]:hover{transform:translateY(-3px)}
+.status{display:flex;align-items:center;gap:.55rem;color:var(--mist);font-size:.8rem}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);animation:blink 1.8s ease-in-out infinite}
+
+/* menu de l'en-tête */
+.menu{position:relative}
+#getBtn{display:flex;align-items:center;gap:.45rem;border:0;border-radius:999px;background:var(--ice);color:var(--night);font-weight:600;font-size:.82rem;padding:.55em 1.1em;white-space:nowrap}
+#getBtn svg{width:15px;height:15px;transition:transform .3s}
+#getBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#getPanel{position:absolute;right:0;top:calc(100% + 12px);width:min(290px,calc(100vw - 32px));padding:8px;border-radius:18px;display:flex;flex-direction:column;gap:4px;background:rgba(12,20,34,.97);animation:drop .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+#getPanel [data-os]{display:flex;align-items:center;gap:.85rem;padding:.7rem .85rem;border-radius:12px;flex:none}
+#getPanel svg{width:24px;height:24px}
+#getPanel .status{padding:.5rem .85rem .35rem;border-top:1px solid var(--line);font-size:.74rem}
+
+/* scène finale */
+#end{height:260vh}
+#end .stage{align-items:center;text-align:center;gap:0;background:linear-gradient(var(--night),#0f1c32 55%,#223e61)}
+#end .stage>.wrap{z-index:1;max-width:940px}
+#end .sea{position:absolute;left:0;bottom:0;width:100%;height:42%}
+#end svg.big{width:auto;height:min(19vh,190px);overflow:visible}
+#end h2{font-size:clamp(1.7rem,4.2vw,3.1rem);margin-top:.6rem}
+#end .lead{margin:.7rem auto 0}
+.platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(1rem,3.5vh,2.2rem);perspective:1000px}
+.platforms [data-os]{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:clamp(1rem,2.8vh,1.7rem) 1rem;border-radius:24px;will-change:transform}
+.platforms svg{width:clamp(34px,6vh,52px);height:clamp(34px,6vh,52px);color:var(--ice)}
+.platforms strong{font-size:1.35rem}
+.platforms .go{margin-top:.35rem;border-radius:999px;padding:.35em 1.1em;font-size:.82rem;font-weight:600;border:1px solid var(--ice-dim);color:var(--mist)}
+.platforms a[href] .go{background:var(--ice);border-color:var(--ice);color:var(--night)}
+.platforms .mine{border-color:var(--ice)}
+.after{margin-top:1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.again{color:var(--mist);font-size:.82rem}
+@media(max-width:620px){
+  .dock{width:min(360px,100%);gap:2px}
+  .dock [data-os]{flex-direction:column;gap:.25rem;padding:.55rem .2rem;text-align:center}
+  .dock svg{width:22px;height:22px}
+  .dock strong{font-size:.9rem}
+  .dock small{font-size:.56rem}
+  #mainDl{padding:.7rem 1.1rem}
+  #mainDl strong{font-size:1rem}
+  .platforms{grid-template-columns:1fr;gap:8px}
+  .platforms [data-os]{flex-direction:row;text-align:left;gap:.85rem;padding:.6rem 1rem;border-radius:16px}
+  .platforms svg{width:28px;height:28px}
+  .platforms strong{font-size:1.05rem}
+  .platforms .go{margin:0 0 0 auto}
+  .platforms .label{min-width:0}
+  #end .lead{display:none}
+  #calm{font-size:0;padding:.55rem .7rem}
+  #calm::after{content:"❚❚";font-size:.7rem}
+}
+[hidden]{display:none!important}
+@media(max-width:620px){#getPanel{position:fixed;top:60px;right:16px}}
+/* bouton principal */
+.hero-title .dockwrap{width:auto;margin-top:clamp(.8rem,3.5vh,2.2rem);position:relative}
+.dockwrap::before{content:"";position:absolute;inset:-34px -70px;z-index:-1;background:radial-gradient(closest-side,rgba(130,163,216,.3),transparent);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45;transform:scale(1.12)}}
+#mainDl{display:flex;align-items:center;gap:1.1rem;padding:8px 2.1rem 8px 8px;border-radius:999px;background:linear-gradient(180deg,#f4f8ff,#cfdef6);color:var(--night);box-shadow:0 0 0 6px rgba(130,163,216,.16),0 0 0 7px rgba(170,200,245,.22),0 22px 50px rgba(0,0,0,.45);transition:transform .25s,box-shadow .35s}
+#mainDl:hover{transform:translateY(-3px);box-shadow:0 0 0 10px rgba(130,163,216,.2),0 0 0 11px rgba(170,200,245,.3),0 28px 60px rgba(0,0,0,.5)}
+#mainDl:active{transform:translateY(0) scale(.98)}
+#mainDl::before{display:none}
+#mainDl .ico{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--panel);color:var(--snow);overflow:hidden;flex:none}
+#mainDl svg{width:24px;height:24px;stroke-width:2.2}
+#mainDl .ico svg{animation:drop-in 2.4s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes drop-in{0%,55%{transform:none;opacity:1}72%{transform:translateY(28px);opacity:0}73%{transform:translateY(-28px);opacity:0}92%,100%{transform:none;opacity:1}}
+#mainDl strong{font-size:1.15rem;white-space:nowrap}
+.hero-title .hint{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));margin:0}
+.menu{transition:opacity .35s,transform .35s,visibility .35s}
+body.top .menu{opacity:0;visibility:hidden;transform:translateY(-8px)}
+@media(max-width:620px){#mainDl{gap:.8rem;padding-right:1.4rem}#mainDl .ico{width:44px;height:44px}#mainDl strong{font-size:1rem}}
+@media(max-height:600px){.hero-title .hint{display:none}}
+body.calm .dockwrap,body.calm .dockwrap::before,body.calm #mainDl .ico svg,body.calm .status i{animation:none}
+@media(max-height:640px){.hero-title .lead{display:none}}
+
+/* intro : les flocons forment le logo, puis la glace se brise */
+#intro{position:fixed;inset:0;z-index:100;display:none;overflow:hidden;background:#04070d}
+body.intro{overflow:hidden}
+body.intro #intro{display:block;animation:failsafe 0s 8s forwards}
+@keyframes failsafe{to{visibility:hidden}}
+body.intro h1 span{animation-play-state:paused}
+#ice{position:absolute;inset:0;width:100%;height:100%;display:block}
+.word{position:absolute;left:0;right:0;top:calc(50% + min(19vh,30vw));text-align:center;pointer-events:none;transition:opacity .3s,transform .6s cubic-bezier(.6,0,.9,.5)}
+.word b{display:block;font:900 clamp(2.6rem,9vw,5.4rem)/1.05 var(--display);letter-spacing:.14em;padding-left:.14em;background:linear-gradient(105deg,#eaf2fd 38%,#6fe3c1 47%,#fff 50%,#82a3d8 55%,#eaf2fd 64%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:focus .9s 1.9s cubic-bezier(.2,.8,.2,1) backwards,sweep 1.5s 2.4s ease-in-out backwards}
+@keyframes focus{from{opacity:0;letter-spacing:.7em;filter:blur(16px)}}
+@keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
+.word small{display:block;margin-top:.5rem;color:var(--mist);font:500 .74rem var(--mono);letter-spacing:.24em;text-transform:uppercase;padding:0 16px;animation:fade .6s 2.6s backwards}
+@keyframes fade{from{opacity:0}}
+#skip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));font-size:.8rem}
+#intro.out{pointer-events:none;background:transparent}
+#intro.out .word{opacity:0;transform:scale(1.5)}
+#intro.out #skip{opacity:0}
+
 body.calm h1 span,body.calm .mouse::after,body.calm .omni span::after{animation:none}
 body.calm *{transition-duration:0s!important}
+@media(max-height:640px){.hint{display:none}}
 </style>
 
 </head>
@@ -209,11 +291,17 @@ body.calm *{transition-duration:0s!important}
   <symbol id="logo" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="224" fill="#15202e"/><path fill="#eaf2fd" d="M512 192 784 616H600L512 392 424 616H240Z"/><rect x="292" y="692" width="440" height="32" rx="16" fill="#7592c8"/><rect x="372" y="756" width="280" height="32" rx="16" fill="#546d93"/><rect x="452" y="820" width="120" height="32" rx="16" fill="#394e68"/></symbol>
 </svg>
 
+<div id="intro">
+  <canvas id="ice" aria-hidden="true"></canvas>
+  <div class="word" aria-hidden="true"><b>ARCTIC</b><small>Naviguez à votre façon</small></div>
+  <button class="chip" id="skip">Passer l’intro</button>
+</div>
+
 <header>
   <div class="wrap">
     <a class="brand" href="#hero"><svg aria-hidden="true"><use href="#logo"/></svg>Arctic</a>
     <nav><a href="#layout">Onglets</a><a href="#search">Recherche</a><a href="#ambience">Ambiances</a><a href="#theme">Apparence</a><a href="#shield">Protections</a><a href="#tools">Outils</a></nav>
-    <button class="chip" id="calm" aria-pressed="false">Réduire les animations</button>
+    <div class="menu"><button id="getBtn" aria-expanded="false" aria-controls="getPanel">Télécharger<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="getPanel" class="glass" hidden></div></div><button class="chip" id="calm" aria-pressed="false" aria-label="Réduire les animations">Réduire les animations</button>
   </div>
   <div id="progress"></div>
 </header>
@@ -230,6 +318,7 @@ body.calm *{transition-duration:0s!important}
         <h1 aria-label="Arctic"><span style="--i:0">A</span><span style="--i:1">r</span><span style="--i:2">c</span><span style="--i:3">t</span><span style="--i:4">i</span><span style="--i:5">c</span></h1></div>
       <p>Naviguez à votre façon.</p>
       <div class="lead">Un navigateur de bureau personnalisable, avec une interface épurée et des outils de protection intégrés.</div>
+      <div class="dockwrap"><a id="mainDl" data-os="main" href="#end"><strong>Télécharger Arctic</strong></a></div>
       <div class="hint"><span class="mouse" aria-hidden="true"></span>Faites tourner la molette</div>
     </div>
     <div class="shot" id="shot">
@@ -344,48 +433,16 @@ body.calm *{transition-duration:0s!important}
 
 <section class="scene" id="end">
   <div class="stage">
+    <svg class="sea" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#1b3252" opacity=".6" d="M0 110C200 40 380 170 600 110s400-60 600 20V300H0Z"/><path fill="#254468" opacity=".7" d="M0 210C240 150 420 260 700 200s360-20 500 10V300H0Z"/></svg>
     <div class="wrap">
       <svg class="big" viewBox="200 150 624 740" aria-hidden="true">
         <path id="pL" fill="#eaf2fd" d="M512 192V392L424 616H240Z"/><path id="pR" fill="#eaf2fd" d="M512 192 784 616H600L512 392Z"/>
         <rect id="b0" x="292" y="692" width="440" height="32" rx="16" fill="#7592c8"/><rect id="b1" x="372" y="756" width="280" height="32" rx="16" fill="#546d93"/><rect id="b2" x="452" y="820" width="120" height="32" rx="16" fill="#6784ad"/>
       </svg>
-      
-<h2>Un navigateur pensé pour rester clair</h2>
-<p class="lead" style="margin-top:1rem">Navigation, personnalisation et contrôles de protection réunis dans une interface cohérente, avec vos onglets sur le côté ou en haut.</p>
-
-<div class="downloads" aria-label="Télécharger Arctic selon votre plateforme">
-
-  <a class="cta" href="https://github.com/Sh4dowoff/Arctic/releases/download/v1.0.0/Arctic.Setup.exe" aria-label="Télécharger Arctic pour Windows">
-    <span class="download-icon">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#eaf2fd" d="M2 5.2 10.4 4v7.1H2zm9.5-1.4L22 2.3v8.8h-10.5zM2 12.9h8.4V20L2 18.8zm9.5 0H22v8.8l-10.5-1.5z"/>
-      </svg>
-    </span>
-    <span class="download-label"><strong>Windows</strong><small>Télécharger</small></span>
-    <svg class="download-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-  </a>
-
-  <a class="cta" href="https://github.com/Sh4dowoff/Arctic/releases/download/v1.0.0/Arctic.deb" aria-label="Télécharger Arctic pour Linux">
-    <span class="download-icon">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg" alt="">
-    </span>
-    <span class="download-label"><strong>Linux</strong><small>Télécharger</small></span>
-    <svg class="download-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-  </a>
-
-  <a class="cta" href="https://github.com/Sh4dowoff/Arctic/releases/download/v1.0.0/Arctic.Setup.dmg" aria-label="Télécharger Arctic pour macOS">
-    <span class="download-icon">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#eaf2fd" d="M16.4 12.8c0-2 1.6-3 1.7-3.1a3.7 3.7 0 0 0-2.9-1.6c-1.2-.1-2.4.7-3 .7-.7 0-1.7-.7-2.8-.7a4.2 4.2 0 0 0-3.5 2.1c-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2 1-.1 1.4-.7 2.7-.7s1.7.7 2.8.7 1.8-1 2.5-2a9 9 0 0 0 1.2-2.4 3.6 3.6 0 0 1-2.3-3.5ZM14.4 6.8a3.8 3.8 0 0 0 .9-2.8 3.9 3.9 0 0 0-2.6 1.3 3.5 3.5 0 0 0-.9 2.7 3.3 3.3 0 0 0 2.6-1.2Z"/>
-      </svg>
-    </span>
-    <span class="download-label"><strong>macOS</strong><small>Télécharger</small></span>
-    <svg class="download-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-  </a>
-
-</div>
-
-      </div>
+      <h2>Un navigateur pensé pour rester clair</h2>
+      <p class="lead" style="margin-top:1rem">Navigation, personnalisation et contrôles de protection réunis dans une interface cohérente, avec vos onglets sur le côté ou en haut.</p>
+      <div class="platforms" data-list="cards"></div>
+      <div class="after"><a class="again" href="#hero">Revoir depuis le début</a></div>
     </div>
   </div>
 </section>
@@ -393,11 +450,49 @@ body.calm *{transition-duration:0s!important}
 
 <script>
 (()=>{
+/* Collez ici les trois liens de téléchargement : les boutons s'activent tout seuls. */
+const LIENS = {
+  Windows: "https://github.com/Sh4dowoff/Arctic/releases/download/v1.0.0/Arctic.Setup.exe",
+  macOS: "https://github.com/Sh4dowoff/Arctic/releases/download/v1.0.0/Arctic.Setup.dmg",
+  Linux: "https://github.com/Sh4dowoff/Arctic/releases/download/v1.0.0/Arctic.deb"
+};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const seg=(p,a,b)=>clamp((p-a)/(b-a));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const mix=(a,b,t)=>a+(b-a)*t;
+const ICONES={
+ Windows:'<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M9 20.5h6M12 16.5v4"/>',
+ Linux:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3.5 3L7 15M13 15.5h4"/>',
+ macOS:'<rect x="5" y="5" width="14" height="10.5" rx="1.8"/><path d="M2.5 19h19"/>'};
+const ua=navigator.userAgent;
+const mobile=/Android|iPhone|iPad|iPod|Mobile|CrOS/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const monOS=mobile?'':/Windows/i.test(ua)?'Windows':/Mac OS X|Macintosh/i.test(ua)?'macOS':/Linux|X11/i.test(ua)?'Linux':'';
+const main=$('#mainDl'),connu=monOS&&LIENS[monOS];
+/* sans système de bureau reconnu (téléphone, tablette), le bouton mène au choix en bas de page */
+main.href=connu?LIENS[monOS]:'#end';
+main.innerHTML=`<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13m-6-6 6 6 6-6M6 21h12"/></svg></span><strong>${connu?'Télécharger pour '+monOS:'Télécharger Arctic'}</strong>`;
+const manquants=Object.keys(LIENS).filter(o=>!LIENS[o]);
+const etat=manquants.length===3?'Téléchargements bientôt disponibles':manquants.length?'Bientôt disponible : '+manquants.join(', '):'';
+$$('[data-list],#getPanel').forEach(box=>{
+  const cartes=box.dataset.list==='cards';
+  for(const [os,url] of Object.entries(LIENS)){
+    const e=document.createElement('a');e.dataset.os=os;if(url)e.href=url;else e.setAttribute('aria-disabled','true');
+    if(!cartes&&box.id!=='getPanel')e.className=os===monOS?'mine':'';else if(os===monOS)e.className='mine';
+    if(cartes)e.classList.add('glass');
+    const petit=os===monOS?'Votre système':url?'':'Bientôt';
+    e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[os]}</svg><span class="label"><strong>${os}</strong>${petit?`<small>${petit}</small>`:''}</span>`+(cartes?`<span class="go">${url?'Télécharger':'Bientôt'}</span>`:'');
+    e.onpointermove=v=>{const r=e.getBoundingClientRect();e.style.setProperty('--mx',(v.clientX-r.left)+'px');e.style.setProperty('--my',(v.clientY-r.top)+'px')};
+    box.append(e);
+  }
+  if(etat){const p=document.createElement('div');p.className='status';p.innerHTML='<i></i>';p.append(etat);
+    if(box.id==='getPanel')box.append(p);else if(cartes)box.parentElement.querySelector('.after').prepend(p);else box.after(p)}
+});
+const getBtn=$('#getBtn'),panel=$('#getPanel');
+const menu=o=>{panel.hidden=!o;getBtn.setAttribute('aria-expanded',o)};
+getBtn.onclick=()=>menu(panel.hidden);
+addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
 let calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{const s=localStorage.getItem('arctic-calm');if(s!==null)calm=s==='1'}catch(e){}
@@ -405,6 +500,74 @@ const calmBtn=$('#calm');
 function setCalm(){document.body.classList.toggle('calm',calm);calmBtn.classList.toggle('on',calm);calmBtn.setAttribute('aria-pressed',calm)}
 calmBtn.onclick=()=>{calm=!calm;try{localStorage.setItem('arctic-calm',calm?'1':'0')}catch(e){}setCalm()};
 setCalm();
+
+/* intro : blizzard, cristallisation du logo, onde de choc, brisure */
+(()=>{
+  const el=$('#intro');if(calm||(location.hash&&location.hash!=='#hero')){el.remove();return}
+  document.body.classList.add('intro');
+  const c=$('#ice'),x=c.getContext('2d');
+  const tri=new Path2D('M512 192 784 616H600L512 392 424 616H240Z');
+  const barres=[[292,692,440,'#7592c8'],[372,756,280,'#546d93'],[452,820,120,'#4a6385']];
+  /* points du logo : on le dessine une fois puis on échantillonne ses pixels */
+  const m=document.createElement('canvas');m.width=m.height=256;const mx=m.getContext('2d');mx.scale(.25,.25);mx.fill(tri);barres.forEach(([a,b,l])=>mx.fillRect(a,b,l,32));
+  const px=mx.getImageData(0,0,256,256).data,cibles=[];
+  for(let j=0;j<256;j+=3)for(let i=0;i<256;i+=3)if(px[(j*256+i)*4+3]>128)cibles.push([i*4-512,j*4-522]);
+  const grains=cibles.map(([a,b])=>({a,b,ang:Math.random()*6.283,r:.35+Math.random()*.75,d:Math.random()*.5,s:.6+Math.random()*1.4}));
+  let W=0,H=0,eclats=[],t0=null,casse=null,raf,fini=false;
+  function tailler(){
+    const d=Math.min(2,devicePixelRatio||1);W=el.clientWidth;H=el.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    const n=W<600?5:9,k=Math.max(4,Math.round(n*H/W)),P=[];
+    for(let j=0;j<=k;j++){P[j]=[];for(let i=0;i<=n;i++)P[j][i]=[(i+(i>0&&i<n?(Math.random()-.5)*.8:0))*W/n,(j+(j>0&&j<k?(Math.random()-.5)*.8:0))*H/k]}
+    eclats=[];
+    for(let j=0;j<k;j++)for(let i=0;i<n;i++){const q=[P[j][i],P[j][i+1],P[j+1][i+1],P[j+1][i]];
+      for(const t of [[q[0],q[1],q[2]],[q[0],q[2],q[3]]]){const gx=(t[0][0]+t[1][0]+t[2][0])/3,gy=(t[0][1]+t[1][1]+t[2][1])/3,dist=Math.hypot(gx-W/2,gy-H/2)/Math.hypot(W/2,H/2);
+        eclats.push({t,gx,gy,dist,rot:(Math.random()-.5)*3,v:.7+Math.random()*.8,ton:Math.random()})}}
+  }
+  function logo(t,alpha,zoom){
+    const e=Math.min(W*.5,H*.36)/640*zoom;x.save();x.translate(W/2,H*.4);x.scale(e,e);x.translate(-512,-522);x.globalAlpha=alpha;
+    x.shadowColor='#82a3d8';x.shadowBlur=45;x.fillStyle='#eaf2fd';x.fill(tri);barres.forEach(([a,b,l,col])=>{x.fillStyle=col;x.beginPath();x.rect(a,b,l,32);x.fill()});x.restore();
+  }
+  function tick(now){
+    if(t0===null){t0=now;tailler()}
+    if(el.clientWidth!==W||el.clientHeight!==H)tailler();
+    const t=(now-t0)/1000;if(t>3.9)briser();
+    x.clearRect(0,0,W,H);
+    if(casse===null){
+      x.fillStyle='#04070d';x.fillRect(0,0,W,H);
+      const halo=x.createRadialGradient(W/2,H*.4,0,W/2,H*.4,Math.max(W,H)*.6);halo.addColorStop(0,`rgba(40,74,125,${clamp(t/2)*.75})`);halo.addColorStop(1,'rgba(4,7,13,0)');x.fillStyle=halo;x.fillRect(0,0,W,H);
+      const e=Math.min(W*.5,H*.36)/640,solide=seg(t,1.65,2.15),R=Math.hypot(W,H);
+      x.fillStyle='#eaf2fd';
+      for(const g of grains){const k=ease(seg(t,.15+g.d,1.45+g.d)),tour=g.ang+(1-k)*4.5,loin=(1-k)*g.r*R*.6;
+        x.globalAlpha=clamp(t*3)*(1-solide);const s=(1.2+g.s*(1-k)*1.6)*Math.max(.8,e*3.2);
+        x.fillRect(W/2+g.a*e+Math.cos(tour)*loin,H*.4+g.b*e+Math.sin(tour)*loin,s,s)}
+      x.globalAlpha=1;
+      if(solide>0)logo(t,solide,1+Math.sin(seg(t,1.65,2.3)*Math.PI)*.07);
+      const onde=seg(t,1.85,2.8);if(onde>0&&onde<1){x.strokeStyle=`rgba(111,227,193,${(1-onde)*.8})`;x.lineWidth=2+(1-onde)*8;x.beginPath();x.arc(W/2,H*.4,onde*R*.65,0,6.29);x.stroke()}
+      /* fissures qui gagnent l'écran juste avant la brisure */
+      const f=seg(t,3.35,3.9);if(f>0){x.strokeStyle='rgba(205,228,255,.65)';x.lineWidth=1;x.beginPath();for(const s of eclats)if(s.dist<f*1.15){x.moveTo(...s.t[0]);x.lineTo(...s.t[1]);x.lineTo(...s.t[2])}x.stroke()}
+    }else{
+      const u=(now-casse)/1000;
+      for(const s of eclats){const k=seg(u,s.dist*.28,s.dist*.28+.85);if(k>=1)continue;const q=k*k;
+        const dx=(s.gx-W/2)*q*1.5*s.v,dy=(s.gy-H/2)*q*1.1*s.v+q*H*.5;
+        x.save();x.translate(s.gx+dx,s.gy+dy);x.rotate(s.rot*q);x.scale(1-q*.55,(1-q*.55)*Math.cos(q*s.rot*1.6));
+        x.beginPath();s.t.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](a-s.gx,b-s.gy));x.closePath();
+        x.globalAlpha=1-seg(k,.6,1);x.fillStyle=k>0?`rgb(${8+s.ton*22},${16+s.ton*34},${30+s.ton*55})`:'#070d18';x.fill();
+        x.strokeStyle=k>0?`rgba(205,228,255,${.75-k*.4})`:'rgba(205,228,255,.5)';x.lineWidth=1;x.stroke();x.restore()}
+      x.globalAlpha=1;
+      if(u<.5)logo(t,1-u*2,1+u*3);
+      if(u>1.2){finir();return}
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  function briser(){
+    if(casse!==null||fini)return;casse=performance.now();el.classList.add('out');
+    setTimeout(()=>document.body.classList.remove('intro'),420);setTimeout(finir,1600);
+    removeEventListener('wheel',briser);removeEventListener('keydown',briser);removeEventListener('touchmove',briser);
+  }
+  function finir(){if(fini)return;fini=true;cancelAnimationFrame(raf);document.body.classList.remove('intro');el.remove()}
+  el.addEventListener('click',briser);addEventListener('wheel',briser,{passive:true});addEventListener('keydown',briser);addEventListener('touchmove',briser,{passive:true});
+  raf=requestAnimationFrame(tick);
+})();
 
 /* progression lissée de chaque scène */
 const scenes={};
@@ -534,9 +697,10 @@ function shield(p,t){
     x.globalAlpha=1}
 }
 
-/* final : le logo s'assemble */
+/* final : le logo s'assemble puis les trois plateformes émergent */
 function end(p){
-  const a=ease(seg(p,0,.55)),r=1-a;
+  $$('.platforms [data-os]').forEach((c,i)=>{const q=calm?1:ease(seg(p,.18+i*.13,.58+i*.13));c.style.transform=q>=1?'':`translateY(${(1-q)*90}px) rotateX(${(1-q)*35}deg) scale(${.9+q*.1})`;c.style.opacity=.15+.85*q});
+  const a=ease(seg(p,0,.45)),r=1-a;
   $('#pL').setAttribute('transform',`translate(${-r*340} ${r*-90}) rotate(${-r*35} 380 500)`);
   $('#pR').setAttribute('transform',`translate(${r*340} ${r*-90}) rotate(${r*35} 640 500)`);
   [0,1,2].forEach(i=>{const k=ease(seg(p,.2+i*.12,.55+i*.12)),e=$('#b'+i);e.setAttribute('transform',`translate(${(1-k)*(i%2?700:-700)} 0)`);e.style.opacity=k});
@@ -553,6 +717,7 @@ function frame(now){
   for(const c of cards){const r=c.parentElement.getBoundingClientRect(),top=r.top+c.offsetTop,q=calm?1:ease(clamp((H-top)/(H*.42)));c.style.transform=q>=1?'':`translateY(${(1-q)*70}px) rotateX(${(1-q)*18}deg) scale(${.93+q*.07})`;c.style.opacity=.25+.75*q}
   const g=gauge.closest('.card').getBoundingClientRect(),d=clamp((H*.95-g.top)/(H*.7));gauge.style.transform=`scaleX(${d})`;$('#pct').textContent=d>=1?'Terminé':Math.round(d*100)+' %';
   $('#progress').style.transform=`scaleX(${clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-H))})`;
+  const haut=scrollY<H*.35;document.body.classList.toggle('top',haut);if(haut&&!panel.hidden)menu(false);
   let cur='';links.forEach(a=>{const e=$(a.getAttribute('href'));if(e.getBoundingClientRect().top<H*.5)cur=a});links.forEach(a=>a.classList.toggle('on',a===cur));
   requestAnimationFrame(frame);
 }
