@@ -61,7 +61,7 @@ canvas.fill{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wave{position:absolute;left:-10%;width:120%;bottom:0;height:46%;will-change:transform}
 .hero-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(.7rem,2.2vh,1.3rem);padding:56px 16px 3vh;will-change:transform,opacity}
 .lockup{display:flex;align-items:center;gap:clamp(.8rem,2.4vw,2rem)}
-.lockup svg{width:clamp(64px,11vw,140px);height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.lockup svg{width:clamp(64px,11vw,140px);height:auto;overflow:visible;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
 h1{font-size:clamp(3.6rem,15vw,11.5rem);line-height:.9;letter-spacing:-.055em;font-weight:900}
 h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*60ms)}
 @keyframes rise{from{transform:translateY(.35em);opacity:0}}
@@ -262,23 +262,28 @@ body.top .menu{opacity:0;visibility:hidden;transform:translateY(-8px)}
 body.calm .dockwrap,body.calm .dockwrap::before,body.calm #mainDl .ico svg,body.calm .status i{animation:none}
 @media(max-height:640px){.hero-title .lead{display:none}}
 
-/* intro : les flocons forment le logo, puis la glace se brise */
-#intro{position:fixed;inset:0;z-index:100;display:none;overflow:hidden;background:#04070d}
-body.intro{overflow:hidden}
-body.intro #intro{display:block;animation:failsafe 0s 8s forwards}
-@keyframes failsafe{to{visibility:hidden}}
-body.intro h1 span{animation-play-state:paused}
-#ice{position:absolute;inset:0;width:100%;height:100%;display:block}
-.word{position:absolute;left:0;right:0;top:calc(50% + min(19vh,30vw));text-align:center;pointer-events:none;transition:opacity .3s,transform .6s cubic-bezier(.6,0,.9,.5)}
-.word b{display:block;font:900 clamp(2.6rem,9vw,5.4rem)/1.05 var(--display);letter-spacing:.14em;padding-left:.14em;background:linear-gradient(105deg,#eaf2fd 38%,#6fe3c1 47%,#fff 50%,#82a3d8 55%,#eaf2fd 64%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:focus .9s 1.9s cubic-bezier(.2,.8,.2,1) backwards,sweep 1.5s 2.4s ease-in-out backwards}
-@keyframes focus{from{opacity:0;letter-spacing:.7em;filter:blur(16px)}}
-@keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
-.word small{display:block;margin-top:.5rem;color:var(--mist);font:500 .74rem var(--mono);letter-spacing:.24em;text-transform:uppercase;padding:0 16px;animation:fade .6s 2.6s backwards}
-@keyframes fade{from{opacity:0}}
-#skip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));font-size:.8rem}
-#intro.out{pointer-events:none;background:transparent}
-#intro.out .word{opacity:0;transform:scale(1.5)}
-#intro.out #skip{opacity:0}
+/* intro : jouée directement sur l'accueil, même nuit, mêmes mouvements */
+#heroLogo{transform-origin:50% 50%}
+body.intro #heroLogo{animation:glide 1s 1.15s cubic-bezier(.7,0,.2,1) backwards}
+@keyframes glide{from{transform:translate(var(--dx,0),var(--dy,0)) scale(1.35)}}
+body.intro #heroLogo .tile{animation:fadein .6s 1.35s ease backwards}
+body.intro #heroLogo .left{animation:from-left .9s .1s cubic-bezier(.2,.8,.2,1) backwards}
+body.intro #heroLogo .right{animation:from-right .9s .1s cubic-bezier(.2,.8,.2,1) backwards}
+body.intro #heroLogo .b0{animation:from-left .7s .45s cubic-bezier(.2,.8,.2,1) backwards}
+body.intro #heroLogo .b1{animation:from-right .7s .55s cubic-bezier(.2,.8,.2,1) backwards}
+body.intro #heroLogo .b2{animation:from-left .7s .65s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes from-left{from{transform:translateX(-230px);opacity:0}}
+@keyframes from-right{from{transform:translateX(230px);opacity:0}}
+@keyframes fadein{from{opacity:0}}
+@keyframes lift{from{opacity:0;transform:translateY(22px)}}
+body.intro .wave{animation:tide 1.8s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes tide{from{translate:0 55%}}
+body.intro h1 span{animation-delay:calc(1.65s + var(--i)*60ms)}
+body.intro .hero-title>p{animation:lift .8s 2s cubic-bezier(.2,.8,.2,1) backwards}
+body.intro .hero-title>.lead{animation:lift .8s 2.1s cubic-bezier(.2,.8,.2,1) backwards}
+body.intro .dockwrap{animation-delay:2.2s}
+body.intro .hint{animation:fadein .8s 2.5s backwards}
+body.intro header{animation:fadein .8s 2.2s backwards}
 
 body.calm h1 span,body.calm .mouse::after,body.calm .omni span::after{animation:none}
 body.calm *{transition-duration:0s!important}
@@ -290,12 +295,6 @@ body.calm *{transition-duration:0s!important}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="224" fill="#15202e"/><path fill="#eaf2fd" d="M512 192 784 616H600L512 392 424 616H240Z"/><rect x="292" y="692" width="440" height="32" rx="16" fill="#7592c8"/><rect x="372" y="756" width="280" height="32" rx="16" fill="#546d93"/><rect x="452" y="820" width="120" height="32" rx="16" fill="#394e68"/></symbol>
 </svg>
-
-<div id="intro">
-  <canvas id="ice" aria-hidden="true"></canvas>
-  <div class="word" aria-hidden="true"><b>ARCTIC</b><small>Naviguez à votre façon</small></div>
-  <button class="chip" id="skip">Passer l’intro</button>
-</div>
 
 <header>
   <div class="wrap">
@@ -314,7 +313,7 @@ body.calm *{transition-duration:0s!important}
     <svg class="wave" data-d="110" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#192e4b" d="M0 220C180 150 320 270 520 210S840 150 1000 220s160 20 200 0V400H0Z"/></svg>
     <svg class="wave" data-d="200" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#223e61" d="M0 310C140 260 340 350 560 300S900 250 1200 320V400H0Z"/></svg>
     <div class="hero-title" id="heroTitle">
-      <div class="lockup"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#logo"/></svg>
+      <div class="lockup"><svg id="heroLogo" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="tile" width="1024" height="1024" rx="224" fill="#15202e"/><path class="left" fill="#eaf2fd" d="M512 192V392L424 616H240Z"/><path class="right" fill="#eaf2fd" d="M512 192 784 616H600L512 392Z"/><rect class="b0" x="292" y="692" width="440" height="32" rx="16" fill="#7592c8"/><rect class="b1" x="372" y="756" width="280" height="32" rx="16" fill="#546d93"/><rect class="b2" x="452" y="820" width="120" height="32" rx="16" fill="#394e68"/></svg>
         <h1 aria-label="Arctic"><span style="--i:0">A</span><span style="--i:1">r</span><span style="--i:2">c</span><span style="--i:3">t</span><span style="--i:4">i</span><span style="--i:5">c</span></h1></div>
       <p>Naviguez à votre façon.</p>
       <div class="lead">Un navigateur de bureau personnalisable, avec une interface épurée et des outils de protection intégrés.</div>
@@ -501,72 +500,17 @@ function setCalm(){document.body.classList.toggle('calm',calm);calmBtn.classList
 calmBtn.onclick=()=>{calm=!calm;try{localStorage.setItem('arctic-calm',calm?'1':'0')}catch(e){}setCalm()};
 setCalm();
 
-/* intro : blizzard, cristallisation du logo, onde de choc, brisure */
+/* intro : le logo s'assemble au centre puis rejoint sa place ; le moindre geste l'abrège */
 (()=>{
-  const el=$('#intro');if(calm||(location.hash&&location.hash!=='#hero')){el.remove();return}
+  if(calm||scrollY>10||(location.hash&&location.hash!=='#hero'))return;
+  const logo=$('#heroLogo'),r=logo.getBoundingClientRect();
+  logo.style.setProperty('--dx',(innerWidth/2-r.left-r.width/2)+'px');
+  logo.style.setProperty('--dy',(innerHeight/2-r.top-r.height/2)+'px');
   document.body.classList.add('intro');
-  const c=$('#ice'),x=c.getContext('2d');
-  const tri=new Path2D('M512 192 784 616H600L512 392 424 616H240Z');
-  const barres=[[292,692,440,'#7592c8'],[372,756,280,'#546d93'],[452,820,120,'#4a6385']];
-  /* points du logo : on le dessine une fois puis on échantillonne ses pixels */
-  const m=document.createElement('canvas');m.width=m.height=256;const mx=m.getContext('2d');mx.scale(.25,.25);mx.fill(tri);barres.forEach(([a,b,l])=>mx.fillRect(a,b,l,32));
-  const px=mx.getImageData(0,0,256,256).data,cibles=[];
-  for(let j=0;j<256;j+=3)for(let i=0;i<256;i+=3)if(px[(j*256+i)*4+3]>128)cibles.push([i*4-512,j*4-522]);
-  const grains=cibles.map(([a,b])=>({a,b,ang:Math.random()*6.283,r:.35+Math.random()*.75,d:Math.random()*.5,s:.6+Math.random()*1.4}));
-  let W=0,H=0,eclats=[],t0=null,casse=null,raf,fini=false;
-  function tailler(){
-    const d=Math.min(2,devicePixelRatio||1);W=el.clientWidth;H=el.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-    const n=W<600?5:9,k=Math.max(4,Math.round(n*H/W)),P=[];
-    for(let j=0;j<=k;j++){P[j]=[];for(let i=0;i<=n;i++)P[j][i]=[(i+(i>0&&i<n?(Math.random()-.5)*.8:0))*W/n,(j+(j>0&&j<k?(Math.random()-.5)*.8:0))*H/k]}
-    eclats=[];
-    for(let j=0;j<k;j++)for(let i=0;i<n;i++){const q=[P[j][i],P[j][i+1],P[j+1][i+1],P[j+1][i]];
-      for(const t of [[q[0],q[1],q[2]],[q[0],q[2],q[3]]]){const gx=(t[0][0]+t[1][0]+t[2][0])/3,gy=(t[0][1]+t[1][1]+t[2][1])/3,dist=Math.hypot(gx-W/2,gy-H/2)/Math.hypot(W/2,H/2);
-        eclats.push({t,gx,gy,dist,rot:(Math.random()-.5)*3,v:.7+Math.random()*.8,ton:Math.random()})}}
-  }
-  function logo(t,alpha,zoom){
-    const e=Math.min(W*.5,H*.36)/640*zoom;x.save();x.translate(W/2,H*.4);x.scale(e,e);x.translate(-512,-522);x.globalAlpha=alpha;
-    x.shadowColor='#82a3d8';x.shadowBlur=45;x.fillStyle='#eaf2fd';x.fill(tri);barres.forEach(([a,b,l,col])=>{x.fillStyle=col;x.beginPath();x.rect(a,b,l,32);x.fill()});x.restore();
-  }
-  function tick(now){
-    if(t0===null){t0=now;tailler()}
-    if(el.clientWidth!==W||el.clientHeight!==H)tailler();
-    const t=(now-t0)/1000;if(t>3.9)briser();
-    x.clearRect(0,0,W,H);
-    if(casse===null){
-      x.fillStyle='#04070d';x.fillRect(0,0,W,H);
-      const halo=x.createRadialGradient(W/2,H*.4,0,W/2,H*.4,Math.max(W,H)*.6);halo.addColorStop(0,`rgba(40,74,125,${clamp(t/2)*.75})`);halo.addColorStop(1,'rgba(4,7,13,0)');x.fillStyle=halo;x.fillRect(0,0,W,H);
-      const e=Math.min(W*.5,H*.36)/640,solide=seg(t,1.65,2.15),R=Math.hypot(W,H);
-      x.fillStyle='#eaf2fd';
-      for(const g of grains){const k=ease(seg(t,.15+g.d,1.45+g.d)),tour=g.ang+(1-k)*4.5,loin=(1-k)*g.r*R*.6;
-        x.globalAlpha=clamp(t*3)*(1-solide);const s=(1.2+g.s*(1-k)*1.6)*Math.max(.8,e*3.2);
-        x.fillRect(W/2+g.a*e+Math.cos(tour)*loin,H*.4+g.b*e+Math.sin(tour)*loin,s,s)}
-      x.globalAlpha=1;
-      if(solide>0)logo(t,solide,1+Math.sin(seg(t,1.65,2.3)*Math.PI)*.07);
-      const onde=seg(t,1.85,2.8);if(onde>0&&onde<1){x.strokeStyle=`rgba(111,227,193,${(1-onde)*.8})`;x.lineWidth=2+(1-onde)*8;x.beginPath();x.arc(W/2,H*.4,onde*R*.65,0,6.29);x.stroke()}
-      /* fissures qui gagnent l'écran juste avant la brisure */
-      const f=seg(t,3.35,3.9);if(f>0){x.strokeStyle='rgba(205,228,255,.65)';x.lineWidth=1;x.beginPath();for(const s of eclats)if(s.dist<f*1.15){x.moveTo(...s.t[0]);x.lineTo(...s.t[1]);x.lineTo(...s.t[2])}x.stroke()}
-    }else{
-      const u=(now-casse)/1000;
-      for(const s of eclats){const k=seg(u,s.dist*.28,s.dist*.28+.85);if(k>=1)continue;const q=k*k;
-        const dx=(s.gx-W/2)*q*1.5*s.v,dy=(s.gy-H/2)*q*1.1*s.v+q*H*.5;
-        x.save();x.translate(s.gx+dx,s.gy+dy);x.rotate(s.rot*q);x.scale(1-q*.55,(1-q*.55)*Math.cos(q*s.rot*1.6));
-        x.beginPath();s.t.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](a-s.gx,b-s.gy));x.closePath();
-        x.globalAlpha=1-seg(k,.6,1);x.fillStyle=k>0?`rgb(${8+s.ton*22},${16+s.ton*34},${30+s.ton*55})`:'#070d18';x.fill();
-        x.strokeStyle=k>0?`rgba(205,228,255,${.75-k*.4})`:'rgba(205,228,255,.5)';x.lineWidth=1;x.stroke();x.restore()}
-      x.globalAlpha=1;
-      if(u<.5)logo(t,1-u*2,1+u*3);
-      if(u>1.2){finir();return}
-    }
-    raf=requestAnimationFrame(tick);
-  }
-  function briser(){
-    if(casse!==null||fini)return;casse=performance.now();el.classList.add('out');
-    setTimeout(()=>document.body.classList.remove('intro'),420);setTimeout(finir,1600);
-    removeEventListener('wheel',briser);removeEventListener('keydown',briser);removeEventListener('touchmove',briser);
-  }
-  function finir(){if(fini)return;fini=true;cancelAnimationFrame(raf);document.body.classList.remove('intro');el.remove()}
-  el.addEventListener('click',briser);addEventListener('wheel',briser,{passive:true});addEventListener('keydown',briser);addEventListener('touchmove',briser,{passive:true});
-  raf=requestAnimationFrame(tick);
+  const gestes=['wheel','keydown','pointerdown','touchmove'];
+  const finir=()=>{document.body.classList.remove('intro');clearTimeout(fin);gestes.forEach(g=>removeEventListener(g,finir))};
+  const fin=setTimeout(finir,3400);
+  gestes.forEach(g=>addEventListener(g,finir,{passive:true}));
 })();
 
 /* progression lissée de chaque scène */
