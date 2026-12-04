@@ -174,6 +174,82 @@ section.flat{padding-block:clamp(5rem,12vh,9rem);position:relative}
 .withico svg{width:34px;height:34px;color:var(--ice);flex:none}
 .note{font-size:.82rem;border-top:1px solid var(--line);padding-top:.8rem;margin-top:auto}
 
+/* filtrage et outils : cartes animées */
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(130,163,216,.17),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.vis{margin-top:auto;padding-top:.8rem}
+.cards .row{margin-top:.2rem}
+.chip.tk{display:inline-flex;align-items:center;gap:.4em}.chip.tk svg{color:var(--aurora)}
+.tg{display:block;flex:none;width:34px;height:20px;border-radius:99px;background:var(--ice-dim);position:relative;animation:tgbg 6s ease-in-out infinite}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--snow);animation:tgk 6s ease-in-out infinite}
+@keyframes tgbg{0%,35%{background:var(--aurora)}50%,85%{background:var(--line)}100%{background:var(--aurora)}}
+@keyframes tgk{0%,35%{transform:translateX(14px)}50%,85%{transform:none}100%{transform:translateX(14px)}}
+.rules{display:flex;flex-direction:column;gap:6px}
+.rule{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .8rem;border-radius:12px;background:rgba(21,32,46,.8);border:1px solid var(--line);font-size:.85rem}
+.rule:nth-child(2) .tg,.ext div:nth-child(2) .tg,.ext div:nth-child(2) svg,.rule:nth-child(2) .tg::after,.ext div:nth-child(2) .tg::after{animation-delay:-2s}
+.rule:nth-child(3) .tg,.ext div:nth-child(3) .tg,.ext div:nth-child(3) svg,.rule:nth-child(3) .tg::after,.ext div:nth-child(3) .tg::after{animation-delay:-4s}
+.bars{display:flex;align-items:flex-end;gap:5px;height:84px}
+.bars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(var(--aurora),var(--ice-dim));height:var(--h,10%);transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.yt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.2rem);align-items:center}
+.yt>div:first-child{display:flex;flex-direction:column;gap:.7rem}
+.yt .vis{margin:0;padding:0}
+.pl{position:relative;aspect-ratio:16/9;border-radius:14px;background:linear-gradient(160deg,#10203a,#070b13);border:1px solid var(--line);overflow:hidden}
+.pl .play{position:absolute;left:50%;top:44%;width:0;height:0;border-left:22px solid rgba(234,242,253,.85);border-top:14px solid transparent;border-bottom:14px solid transparent;transform:translate(-30%,-50%)}
+.pl .tag{position:absolute;right:12px;top:12px;font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:.3em .7em;border-radius:99px;border:1px solid var(--amber);color:var(--amber);background:rgba(6,9,15,.7);animation:pltag 7s infinite}
+.pl .track{position:absolute;left:14px;right:14px;bottom:14px;height:5px;border-radius:3px;background:var(--line)}
+.pl .ad{position:absolute;left:30%;width:14%;top:0;bottom:0;background:var(--amber);border-radius:3px;text-decoration:none}
+.pl .head{position:absolute;top:-4px;left:0;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:var(--snow);box-shadow:0 0 12px rgba(234,242,253,.7);animation:plhead 7s linear infinite}
+@keyframes plhead{0%{left:0}29%{left:30%}33%{left:44%}100%{left:100%}}
+@keyframes pltag{0%,27%{opacity:0}30%,35%{opacity:1}39%,100%{opacity:0}}
+.fav{display:flex;flex-direction:column;gap:6px}
+.fav div{display:flex;align-items:center;gap:.6rem;padding:.55rem .8rem;border-radius:12px;background:rgba(21,32,46,.8);border:1px solid var(--line);font-size:.85rem}
+.fav div::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--ice)}
+.fav .a{position:relative;z-index:1;animation:favA 5s ease-in-out infinite}
+.fav .b,.fav .c{animation:favB 5s ease-in-out infinite}
+@keyframes favA{0%,12%{transform:none}30%,62%{transform:translateY(88px) scale(1.04);border-color:var(--aurora);box-shadow:0 10px 24px rgba(0,0,0,.5)}80%,100%{transform:none}}
+@keyframes favB{0%,12%{transform:none}30%,62%{transform:translateY(-44px)}80%,100%{transform:none}}
+.pw{border:1px dashed var(--ice-dim);border-radius:14px;padding:.8rem;margin-top:auto;display:flex;flex-direction:column;gap:7px}
+.pw small{display:grid;font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
+.pw small span{grid-area:1/1}
+.pw .s1{color:var(--mist);animation:pws1 5s infinite}.pw .s2{color:var(--aurora);animation:pws2 5s infinite}
+@keyframes pws1{0%,50%{opacity:1}60%,100%{opacity:0}}@keyframes pws2{0%,50%{opacity:0}60%,100%{opacity:1}}
+.pw i{display:block;height:7px;border-radius:4px;background:var(--ice-dim);animation:pwl 5s ease-in infinite}
+.pw i:nth-of-type(1){width:80%}.pw i:nth-of-type(2){width:60%;animation-delay:.12s}.pw i:nth-of-type(3){width:70%;animation-delay:.24s}
+@keyframes pwl{0%,45%{opacity:.8;transform:none;filter:none}70%,100%{opacity:0;transform:translateX(24px) scaleX(.2);filter:blur(4px)}}
+.ext{display:flex;align-items:center;gap:1.4rem}
+.ext div{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.ext svg{width:46px;height:46px;animation:extc 6s ease-in-out infinite}
+@keyframes extc{0%,35%{color:var(--aurora);filter:drop-shadow(0 0 8px rgba(111,227,193,.6));transform:none}50%,85%{color:var(--ice-dim);filter:none;transform:translateY(4px)}100%{color:var(--aurora);filter:drop-shadow(0 0 8px rgba(111,227,193,.6));transform:none}}
+.pro{position:relative;width:84px;height:84px;margin-inline:auto;display:grid;place-items:center}
+.pro svg{width:34px;height:34px;color:var(--aurora)}
+.pro::before,.pro::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--aurora);animation:proring 3s ease-out infinite}
+.pro::after{animation-delay:1.5s}
+@keyframes proring{from{transform:scale(.4);opacity:.7}to{transform:scale(1.2);opacity:0}}
+.lang{position:relative;height:2.6rem}
+.lang span{position:absolute;left:0;top:0;font:900 1.9rem/1.2 var(--display);letter-spacing:-.04em;opacity:0;animation:lg 6s infinite both}
+.lang span:nth-child(2){animation-delay:2s}.lang span:nth-child(3){animation-delay:4s}
+@keyframes lg{0%{opacity:0;transform:translateY(10px)}5%,28%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-10px)}}
+.lc{animation:lcg 6s infinite}
+.lc:nth-child(2){animation-delay:2s}.lc:nth-child(3){animation-delay:4s}
+@keyframes lcg{0%,30%{background:var(--ice);color:var(--night);border-color:var(--ice)}36%,100%{background:rgba(21,32,46,.7);color:var(--snow);border-color:var(--line)}}
+body.calm .vis *,body.calm .vis::before,body.calm .vis::after,body.calm .lc,body.calm .tg,body.calm .tg::after{animation:none!important}
+body.calm .lang span:first-child{opacity:1}
+@media(max-width:760px){.yt{grid-template-columns:minmax(0,1fr)}}
+
+/* navigateur local : slogan animé au défilement */
+#local{height:420vh;background:var(--night)}
+#local .stage{align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 55%,#10203a,var(--night) 68%)}
+#local .wrap{z-index:1;max-width:1100px;padding-inline:clamp(1.6rem,5vw,3rem)}
+.lk{font:500 .74rem var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--aurora);margin-bottom:1.1rem}
+.slo{font:900 clamp(2.5rem,9.2vw,8rem)/1 var(--display);letter-spacing:-.05em;margin:0}
+.slo .l{display:inline-block;will-change:transform,opacity,filter}
+.slo .ici .l{color:transparent;-webkit-text-stroke:2px var(--aurora);transition:color .5s,text-shadow .5s,-webkit-text-stroke-width .5s}
+.slo.fill .ici .l{color:var(--aurora);-webkit-text-stroke-width:0;text-shadow:0 0 44px rgba(111,227,193,.55)}
+#local .lead{margin:1.3rem auto 0;text-align:center}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.4rem}
+@media(max-width:620px){#local .lead{font-size:.88rem}.pills .chip{font-size:.76rem}}
+
 /* final */
 .cta{display:inline-block;background:var(--ice);color:var(--night);border:0;border-radius:14px;padding:.85em 1.6em;font-weight:600;text-decoration:none;transition:transform .25s,box-shadow .25s}
 .cta:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(130,163,216,.35)}
@@ -420,27 +496,57 @@ body.calm *{transition-duration:0s!important}
   </div>
 </section>
 
-<section class="flat">
+<section class="flat" id="filter">
   <div class="wrap">
+    <div class="lk">Filtrage</div>
     <h2>Gardez la main sur le filtrage</h2>
     <div class="cards">
-      <article class="card"><h3>Vos exceptions, vos règles</h3><p>Ajoutez des exceptions par site, gérez les listes de filtres et écrivez vos propres règles.</p></article>
-      <article class="card"><h3>Des statistiques claires</h3><p>Consultez l’activité du bloqueur sur la journée, les sept derniers jours ou au total.</p><div class="row"><span class="chip">Aujourd’hui</span><span class="chip">7 jours</span><span class="chip">Total</span></div></article>
-      <article class="card" style="grid-column:1/-1"><h3 class="withico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M10 7.5v5l4.5-2.5zM7 21h10"/></svg>Un module dédié à YouTube</h3><p>Blocage des publicités selon les règles du module, masquage des Shorts sponsorisés et autorisation des chaînes de votre choix.</p><p class="note">L’efficacité du filtrage dépend des règles disponibles et peut varier selon les sites.</p></article>
+      <article class="card"><h3>Vos exceptions, vos règles</h3><p>Ajoutez des exceptions par site, gérez les listes de filtres et écrivez vos propres règles.</p>
+        <div class="vis rules" aria-hidden="true"><div class="rule"><span>monsite.fr</span><b class="tg"></b></div><div class="rule"><span>Liste de filtres</span><b class="tg"></b></div><div class="rule"><span>Règle personnalisée</span><b class="tg"></b></div></div></article>
+      <article class="card" id="stats"><h3>Des statistiques claires</h3><p>Consultez l’activité du bloqueur sur la journée, les sept derniers jours ou au total.</p>
+        <div class="vis bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="row"><button class="chip on" data-s="0">Aujourd’hui</button><button class="chip" data-s="1">7 jours</button><button class="chip" data-s="2">Total</button></div></article>
+      <article class="card yt" style="grid-column:1/-1">
+        <div><h3 class="withico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M10 7.5v5l4.5-2.5zM7 21h10"/></svg>Un module dédié à YouTube</h3><p>Blocage des publicités selon les règles du module, masquage des Shorts sponsorisés et autorisation des chaînes de votre choix.</p>
+          <div class="row"><span class="chip tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pubs bloquées</span><span class="chip tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Shorts sponsorisés masqués</span><span class="chip tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Chaînes autorisées</span></div>
+          <p class="note">L’efficacité du filtrage dépend des règles disponibles et peut varier selon les sites.</p></div>
+        <div class="vis pl" aria-hidden="true"><span class="play"></span><span class="tag">Pub ignorée</span><div class="track"><u class="ad"></u><b class="head"></b></div></div>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="flat" id="tools">
   <div class="wrap">
+    <div class="lk">Outils</div>
     <h2>Vos outils au même endroit</h2>
     <div class="cards">
-      <article class="card w4"><h3>Téléchargements</h3><p>Suivez la progression, mettez en pause, reprenez, annulez ou ouvrez le fichier. Vous choisissez le dossier de destination.</p><div class="dl"><div class="gauge"><i id="gauge"></i></div><div><span>exemple.zip</span><span id="pct">0 %</span></div></div></article>
-      <article class="card w2"><h3>Favoris et historique</h3><p>Recherchez vos pages enregistrées et rouvrez une page de l’historique.</p></article>
-      <article class="card w2"><h3>Navigation privée</h3><p>Les données de la session privée sont effacées à sa fermeture.</p></article>
-      <article class="card w4"><h3>Extensions</h3><p>Installez, activez, désactivez et gérez les extensions dépaquetées compatibles avec les API prises en charge par Electron.</p></article>
-      <article class="card"><h3>Un profil local</h3><p>Réglages, favoris et historiques sont conservés dans le profil local d’Arctic.</p></article>
-      <article class="card"><h3>Trois langues</h3><p>L’interface est proposée en français, en anglais et en espagnol.</p><div class="row"><span class="chip">Français</span><span class="chip">English</span><span class="chip">Español</span></div></article>
+      <article class="card w4"><h3>Téléchargements</h3><p>Suivez la progression, mettez en pause, reprenez, annulez ou ouvrez le fichier. Vous choisissez le dossier de destination.</p>
+        <div class="row ctl"><span class="chip">Pause</span><span class="chip">Reprendre</span><span class="chip">Annuler</span><span class="chip">Ouvrir</span></div>
+        <div class="dl"><div class="gauge"><i id="gauge"></i></div><div><span>exemple.zip</span><span id="pct">0 %</span></div></div></article>
+      <article class="card w2"><h3>Favoris déplaçables et historique</h3><p>Recherchez vos pages enregistrées et rouvrez une page de l’historique.</p>
+        <div class="vis fav" aria-hidden="true"><div class="a">Actualités</div><div class="b">Projets</div><div class="c">Musique</div></div></article>
+      <article class="card w2"><h3>Navigation privée</h3><p>Les données de la session privée sont effacées à sa fermeture.</p>
+        <div class="vis pw" aria-hidden="true"><small><span class="s1">Session privée</span><span class="s2">Effacée</span></small><i></i><i></i><i></i></div></article>
+      <article class="card w4"><h3>Extensions</h3><p>Installez, activez, désactivez et gérez les extensions dépaquetées compatibles avec les API prises en charge par Electron.</p>
+        <div class="vis ext" aria-hidden="true"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h3.2a2 2 0 1 1 3.6 0H15v3.2a2 2 0 1 1 0 3.6V19H5z"/></svg><b class="tg"></b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h3.2a2 2 0 1 1 3.6 0H15v3.2a2 2 0 1 1 0 3.6V19H5z"/></svg><b class="tg"></b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h3.2a2 2 0 1 1 3.6 0H15v3.2a2 2 0 1 1 0 3.6V19H5z"/></svg><b class="tg"></b></div></div></article>
+      <article class="card"><h3>Un profil local</h3><p>Réglages, favoris et historiques sont conservés dans le profil local d’Arctic.</p>
+        <div class="vis pro" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg></div></article>
+      <article class="card"><h3>Trois langues</h3><p>L’interface est proposée en français, en anglais et en espagnol.</p>
+        <div class="vis lang" aria-hidden="true"><span>Bonjour</span><span>Hello</span><span>Hola</span></div>
+        <div class="row"><span class="chip lc">Français</span><span class="chip lc">English</span><span class="chip lc">Español</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="local">
+  <div class="stage">
+    <canvas class="fill" id="locCv" aria-hidden="true"></canvas>
+    <div class="wrap" id="locBox">
+      <div class="lk" id="locK">Navigateur local</div>
+      <h2 class="slo" id="locSlo" aria-label="Vos données restent ici."><span class="wd" data-t="Vos données"></span><br><span class="wd" data-t="restent"></span> <span class="wd ici" data-t="ici."></span></h2>
+      <p class="lead" id="locLead">Arctic garde vos réglages, vos favoris et votre historique dans un profil local, sur votre ordinateur.</p>
+      <div class="pills" id="locPills"><span class="chip">Favoris déplaçables</span><span class="chip">Historique</span><span class="chip">Navigation privée effacée à la fermeture</span></div>
     </div>
   </div>
 </section>
@@ -713,7 +819,64 @@ function end(p,t){
   $$('.platforms [data-os]').forEach((c,i)=>{const q=calm?1:ease(seg(p,.3+i*.12,.68+i*.12));c.style.transform=q>=1?'':`translateY(${(1-q)*90}px) rotateX(${(1-q)*35}deg) scale(${.9+q*.1})`;c.style.opacity=.15+.85*q});
 }
 
-const run={hero,layout,search,ambience,theme,shield,end};
+/* navigateur local : « Vos données restent ici » */
+const locCv=$('#locCv'),locBox=$('#locBox'),locSlo=$('#locSlo'),locK=$('#locK'),locLead=$('#locLead'),locPills=$$('#locPills .chip'),LOCLAB=['Favoris','Historique','Réglages','Thème'];
+const LOCFONT=getComputedStyle(document.body).fontFamily;
+const LOCWIN=[[.02,.26],[.3,.48],[.56,.7]];
+const locWords=$$('#locSlo .wd').map(wd=>{const L=[];for(const ch of wd.dataset.t){if(ch===' '){wd.append(' ')}else{const e=document.createElement('span');e.className='l';e.textContent=ch;e.setAttribute('aria-hidden','true');wd.append(e);L.push(e)}}return L});
+function rrect(x,a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)}
+function locChip(x,s,px,py,al,col,petit){
+  x.globalAlpha=clamp(al);x.font=`600 ${petit?10:12}px ${LOCFONT}`;
+  const tw=x.measureText(s).width+(petit?14:20),th=petit?20:24;
+  rrect(x,px-tw/2,py-th/2,tw,th,th/2);x.fillStyle='#101a29';x.fill();x.strokeStyle=col;x.lineWidth=1;x.stroke();
+  x.fillStyle='#eaf2fd';x.textAlign='center';x.textBaseline='middle';x.fillText(s,px,py+.5);x.globalAlpha=1;
+}
+function locale(p,t){
+  const [x,w,h]=size(locCv);x.clearRect(0,0,w,h);
+  const petit=w<620,cx=w/2,cy=h/2;
+  /* slogan : les lettres arrivent une à une */
+  locWords.forEach((L,i)=>{const [a,b]=LOCWIN[i],n=L.length;
+    L.forEach((e,j)=>{const s0=a+(b-a)*(j/n)*.7,q=ease(seg(p,s0,s0+(b-a)*.3));
+      e.style.opacity=q;e.style.transform=q>=1?'':`translateY(${(1-q)*.45}em) scale(${.9+q*.1})`;e.style.filter=q>=1?'':`blur(${(1-q)*10}px)`})});
+  locSlo.classList.toggle('fill',p>.72);
+  locK.style.opacity=seg(p,0,.05);
+  const la=ease(seg(p,.76,.86));locLead.style.opacity=la;locLead.style.transform=`translateY(${(1-la)*16}px)`;
+  locPills.forEach((c,i)=>{const q=ease(seg(p,.8+i*.04,.9+i*.04));c.style.opacity=q;c.style.transform=`translateY(${(1-q)*18}px)`});
+  /* cadre autour du bloc */
+  const cr=locCv.getBoundingClientRect(),br=locBox.getBoundingClientRect(),pad=petit?10:26;
+  const rx=br.left-cr.left-pad,ry=br.top-cr.top-pad,rw=br.width+pad*2,rh=br.height+pad*2,per=2*(rw+rh);
+  const onFrame=u=>{let d=((u%1)+1)%1*per;if(d<rw)return[rx+d,ry];d-=rw;if(d<rh)return[rx+rw,ry+d];d-=rh;if(d<rw)return[rx+rw-d,ry+rh];d-=rw;return[rx,ry+rh-d]};
+  /* halo derrière le slogan */
+  const hz=seg(p,.55,.8),gl=x.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.55);
+  gl.addColorStop(0,`rgba(111,227,193,${.13*hz})`);gl.addColorStop(1,'rgba(111,227,193,0)');x.fillStyle=gl;x.fillRect(0,0,w,h);
+  /* particules : elles partent, puis reviennent se ranger sur le cadre */
+  const N=petit?60:96,far=Math.max(w,h)*.62,out=ease(seg(p,0,.22)),k=ease(seg(p,.3,.64)),vis=seg(p,0,.04);
+  const place=n=>{const rn=((n*53)%17)/17,a=n*2.399963,fr=far*(.55+.5*rn),side=n%2?1:-1,f=.12+.88*out;
+    const sxp=mix(cx,cx+Math.cos(a)*fr,f),syp=mix(cy,cy+Math.sin(a)*fr*.8,f),[hx,hy]=onFrame(n/N+t*.02);
+    const bow=Math.sin(k*Math.PI)*side*(60+rn*70);
+    return[mix(sxp,hx,k)-Math.sin(a)*bow*.4,mix(syp,hy,k)+Math.cos(a)*bow*.4,rn]};
+  x.save();x.globalCompositeOperation='lighter';
+  for(let n=0;n<N;n++){const [px,py,rn]=place(n),r=1.5+rn*1.8,ao=vis*(1-k)*.9,ag=vis*k*.9;
+    if(ao>.02){x.globalAlpha=ao;x.fillStyle='#f2a93b';x.beginPath();x.arc(px,py,r,0,6.29);x.fill()}
+    if(ag>.02){x.globalAlpha=ag;x.fillStyle='#6fe3c1';x.beginPath();x.arc(px,py,r,0,6.29);x.fill()}}
+  x.restore();
+  for(let c=0;c<4;c++){const [px,py]=place(c*(N/4|0));locChip(x,LOCLAB[c],px,py,seg(p,.05,.1),k>.6?'#6fe3c1':'#f2a93b',petit)}
+  /* ondes de choc quand « ici » se verrouille */
+  for(let i=0;i<2;i++){const e=ease(seg(p,.62+i*.05,.84+i*.05));if(e>0&&e<1){x.save();x.globalAlpha=(1-e)*.45;x.strokeStyle='#6fe3c1';x.lineWidth=2;x.beginPath();x.arc(cx,cy,e*Math.max(w,h)*.7,0,6.29);x.stroke();x.restore()}}
+  /* le cadre se ferme */
+  const fz=ease(seg(p,.62,.86));
+  if(fz>0){x.save();x.strokeStyle='#6fe3c1';x.lineWidth=2;x.lineCap='round';x.shadowColor='#6fe3c1';x.shadowBlur=16;x.globalAlpha=.9;
+    rrect(x,rx,ry,rw,rh,petit?16:24);x.setLineDash([per*fz,per]);x.stroke();x.restore()}
+}
+
+/* statistiques : trois périodes + lueur qui suit la souris */
+const BARS=[[22,38,28,52,44,68,48,34,58,72,50,62],[55,42,70,60,82,58,66,74,52,80,64,70],[8,14,20,28,36,44,54,62,72,82,92,100]];
+const statChips=$$('#stats .chip'),barEls=$$('#bars i');let statCur=0;
+function setStat(i){statCur=i;statChips.forEach((c,n)=>c.classList.toggle('on',n===i));barEls.forEach((b,n)=>b.style.setProperty('--h',BARS[i][n]+'%'))}
+statChips.forEach((c,i)=>c.addEventListener('click',()=>setStat(i)));setStat(0);
+setInterval(()=>{if(!calm&&!document.hidden)setStat((statCur+1)%3)},3200);
+$$('.cards .card').forEach(c=>c.addEventListener('pointermove',v=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(v.clientX-r.left)+'px');c.style.setProperty('--my',(v.clientY-r.top)+'px')}));
+const run={hero,layout,search,ambience,theme,shield,local:locale,end};
 const cards=$$('.card'),links=$$('header nav a'),gauge=$('#gauge');
 let last=performance.now(),clock=0;
 function frame(now){
